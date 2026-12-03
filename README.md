@@ -28,6 +28,39 @@ var chart:String = vsliceChart.data; // String containing the FNF (V-Slice) char
 var meta:String = vsliceChart.meta;  // String containing the FNF (V-Slice) metadata
 ```
 
+### Converting from text
+
+`Converter` loads charts straight from their contents, detects the format and converts in one call:
+
+```haxe
+import moonchart.backend.Converter;
+import moonchart.backend.ChartStats;
+
+// Detect the format from the contents (and the file extension) and convert to V-Slice
+var result = Converter.convertContent(content, FNF_VSLICE, null, null, "osu", "hard");
+var chart:String = result.data;
+var meta:String = result.meta;
+
+// Load a known format and read stats about it
+var chart = Converter.load(FNF_LEGACY_PSYCH, content, null, "hard");
+trace(ChartStats.summary(ChartStats.analyze(chart)));
+```
+
+- `Converter.formats()` lists every format with its name, description and extension.
+- `Converter.extensions()` lists the extensions that can be loaded from text.
+- `Converter.detect(content, extension)` guesses the format.
+- `Converter.load` and `Converter.loadBytes` read a chart from its contents.
+- `Converter.convert` changes a loaded chart to another format.
+- `Converter.stringify` returns its text.
+
+`ChartStats` gives, for each difficulty:
+- notes, holds and lanes
+- length
+- average and peak notes per second
+- scroll speed
+
+It also gives the BPM range and the event count.
+
 ## Available formats
 | Format               | File Extension       |
 |----------------------|----------------------|
