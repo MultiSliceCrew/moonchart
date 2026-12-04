@@ -4,7 +4,7 @@
   "license": "MIT",
   "tags": ["haxe", "fnf", "osu", "quaver", "stepmania", "guitarhero", "midi"],
   "description": "An easy way to manage rhythm game chart formats.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "classPath": "src",
   "releasenote": "Adds Converter for loading and converting charts from text, and ChartStats.",
   "contributors": ["MaybeMaru"],

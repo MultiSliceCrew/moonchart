@@ -61,6 +61,25 @@ trace(ChartStats.summary(ChartStats.analyze(chart)));
 
 It also gives the BPM range and the event count.
 
+### Cleaning charts
+
+`ChartTools` fixes common chart problems while converting:
+
+```haxe
+import moonchart.backend.ChartTools;
+
+var result = ChartTools.convert(chart, FNF_VSLICE, {minHoldLength: 20});
+trace(ChartTools.summary(result.report));
+```
+
+- Stacked notes (same lane, within `stackTolerance` ms, default 1) are merged into one.
+- Holds that run into the next note in the same lane are trimmed.
+- Holds shorter than `minHoldLength` become taps.
+- Notes before the start are removed with `removeNegative`.
+- Events are sorted by time.
+
+It also has `shift`, `mirror`, `swapSides`, `filterLanes` and `slice` for working on notes.
+
 ## Available formats
 | Format               | File Extension       |
 |----------------------|----------------------|
