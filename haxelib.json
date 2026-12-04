@@ -6,7 +6,7 @@
   "description": "An easy way to manage rhythm game chart formats.",
   "version": "0.7.0",
   "classPath": "src",
-  "releasenote": "Adds Converter for loading and converting charts from text, and ChartStats.",
+  "releasenote": "Adds ChartTools for cleaning stacked notes and overlapping holds and for editing notes.",
   "contributors": ["MaybeMaru"],
   "dependencies": {}
 }
