@@ -80,6 +80,28 @@ trace(ChartTools.summary(result.report));
 
 It also has `shift`, `mirror`, `swapSides`, `filterLanes` and `slice` for working on notes.
 
+More editing tools:
+
+- `quantize(notes, bpmChanges, snap)` snaps notes and hold ends to the nearest 1/snap of a measure, following BPM changes.
+- `rate(chart, 1.5)` speeds a chart up or slows it down, including holds, events, BPM and offset.
+- `thin(notes, minGap)` and `makeEasier(notes, bpmChanges, level)` make easier difficulties from a harder one.
+- `remapKeys(notes, 4, 6)` spreads lanes onto another key count.
+
+`Timing.getTimeAtBeat` turns a beat back into milliseconds.
+
+### Rating difficulty
+
+`ChartRating` estimates how hard each difficulty is:
+
+```haxe
+import moonchart.backend.ChartRating;
+
+for (rating in ChartRating.rateChart(chart))
+	trace('${rating.diff}: ${rating.rating} ${rating.label}');
+```
+
+Each rating has the burst (hardest few seconds), stamina (how long the dense parts last), a technical score, a notes per second graph and counts of jacks, trills, rolls, jumps, hands, quads and holds.
+
 ## Available formats
 | Format               | File Extension       |
 |----------------------|----------------------|

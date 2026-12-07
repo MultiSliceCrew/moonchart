@@ -4,9 +4,9 @@
   "license": "MIT",
   "tags": ["haxe", "fnf", "osu", "quaver", "stepmania", "guitarhero", "midi"],
   "description": "An easy way to manage rhythm game chart formats.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "classPath": "src",
-  "releasenote": "Adds ChartTools for cleaning stacked notes and overlapping holds and for editing notes.",
+  "releasenote": "Adds ChartRating for difficulty ratings and patterns, and quantize, rate, thin, makeEasier and remapKeys to ChartTools.",
   "contributors": ["MaybeMaru"],
   "dependencies": {}
 }

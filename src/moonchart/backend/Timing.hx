@@ -243,6 +243,29 @@ class Timing
 		return beat;
 	}
 
+	public static function getTimeAtBeat(beat:Float, bpmChanges:Array<BasicBPMChange>):Float
+	{
+		if (bpmChanges.length <= 0 || beat <= 0.0)
+			return bpmChanges.length > 0 ? bpmChanges[0].time : 0.0;
+
+		var lastTime:Float = bpmChanges[0].time;
+		var lastBpm:Float = bpmChanges[0].bpm;
+		var lastBeat:Float = 0.0;
+
+		for (i in 1...bpmChanges.length)
+		{
+			final change = bpmChanges[i];
+			final changeBeat:Float = lastBeat + ((change.time - lastTime) * lastBpm) / (60 * 1000);
+			if (beat < changeBeat)
+				break;
+			lastBeat = changeBeat;
+			lastTime = change.time;
+			lastBpm = change.bpm;
+		}
+
+		return lastTime + (beat - lastBeat) * 60 * 1000 / lastBpm;
+	}
+
 	public static inline function roundFloat(value:Float, accuracy:Int = 3):Float
 	{
 		return Math.round(value * Math.pow(10, 3)) / Math.pow(10, 3);
