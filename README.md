@@ -102,6 +102,34 @@ for (rating in ChartRating.rateChart(chart))
 
 Each rating has the burst (hardest few seconds), stamina (how long the dense parts last), a technical score, a notes per second graph and counts of jacks, trills, rolls, jumps, hands, quads and holds.
 
+### Validating charts
+
+`ChartValidator` lists problems without changing anything, and `fix` repairs what it can:
+
+```haxe
+import moonchart.backend.ChartValidator;
+
+final report = ChartValidator.validate(basic, {keys: 4, songLength: 120000});
+if (!ChartValidator.isValid(report))
+	Sys.println(ChartValidator.summary(report));
+ChartValidator.fix(basic);
+```
+
+It checks invalid numbers, negative times and lengths, lanes out of range, stacked notes, notes inside holds, unsorted notes, events and BPM changes, notes past the song end, empty difficulties, missing or invalid BPM and invalid scroll speeds.
+
+### Comparing charts
+
+`ChartDiff` shows what changed between two versions of a chart:
+
+```haxe
+import moonchart.backend.ChartDiff;
+
+final result = ChartDiff.compare(oldChart, newChart, 1, 30);
+Sys.println(ChartDiff.summary(result));
+```
+
+Notes are reported as added, removed, moved (within the move window) or resized. `ChartDiff.apply` replays a note diff onto another list.
+
 ## Available formats
 | Format               | File Extension       |
 |----------------------|----------------------|

@@ -4,9 +4,9 @@
   "license": "MIT",
   "tags": ["haxe", "fnf", "osu", "quaver", "stepmania", "guitarhero", "midi"],
   "description": "An easy way to manage rhythm game chart formats.",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "classPath": "src",
-  "releasenote": "Adds ChartRating for difficulty ratings and patterns, and quantize, rate, thin, makeEasier and remapKeys to ChartTools.",
+  "releasenote": "Adds ChartValidator to find and fix chart problems and ChartDiff to compare and apply chart changes.",
   "contributors": ["MaybeMaru"],
   "dependencies": {}
 }
