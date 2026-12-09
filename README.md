@@ -130,6 +130,29 @@ Sys.println(ChartDiff.summary(result));
 
 Notes are reported as added, removed, moved (within the move window) or resized. `ChartDiff.apply` replays a note diff onto another list.
 
+### Generating patterns
+
+`ChartPatterns` writes streams, jacks, trills, stairs, jumpstreams, chords and holds between two beats, with a seed so the result is repeatable:
+
+```haxe
+import moonchart.backend.ChartPatterns;
+
+final notes = ChartPatterns.generate(STREAM, 16, 32, basic.meta.bpmChanges, {snap: 16, seed: 42});
+ChartPatterns.fill(hardNotes, TRILL, 64, 72, basic.meta.bpmChanges, {laneOffset: 4});
+final opponent = ChartPatterns.mirrorFrom(hardNotes, 4, 0, 4, 0, true);
+```
+
+### Merging charts
+
+`ChartMerge` combines notes or whole charts, replaces a time range with notes from another chart and splits notes at a time:
+
+```haxe
+import moonchart.backend.ChartMerge;
+
+final report = ChartMerge.mergeCharts(mainChart, extraChart, PREFER_BASE);
+final patched = ChartMerge.spliceRange(oldNotes, newNotes, 30000, 45000);
+```
+
 ## Available formats
 | Format               | File Extension       |
 |----------------------|----------------------|
